@@ -1,0 +1,11 @@
+
+
+.bx-breadcrumb .bx-breadcrumb-item {
+	float: left;
+	white-space: nowrap;
+	vertical-align: middle;
+	margin-right: 10px;
+}
+
+.bx-breadcrumb .bx-breadcrumb-item a {border-bottom: none;}
+.bx-breadcrumb .bx-breadcrumb-item a:hover {}

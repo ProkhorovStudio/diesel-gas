@@ -1,0 +1,334 @@
+/**
+ * @package Helix Ultimate Framework
+ * @author JoomShaper https://www.joomshaper.com
+ * @copyright Copyright (c) 2010 - 2018 JoomShaper
+ * @license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPLv2 or Later
+ */
+body, .sp-preloader {
+    background-color: #fff;
+    color: #242424;
+}
+.sp-preloader > div {
+    background: #0345bf;
+}
+.sp-preloader > div:after {
+    background: #fff;
+}
+#sp-top-bar {
+    background-color: #fff;
+    color: #10316B;
+    border-bottom:1px solid #10316B;
+}
+#sp-top-bar a {
+    color: #10316B;
+}
+span.logo{
+    font-family: 'Montserrat', sans-serif;
+    font-weight: bold;
+    font-size: 36px;
+}
+#sp-header {
+    background-color: #fff;
+}
+a {
+    color: #10316B;
+}
+a:hover, a:focus, a:active {
+    color: #AE2344;
+    outline:none;
+}
+.sppb-form-control:focus{
+    border-color:#10316B;
+}
+.sppb-btn-default, div#WJC126 a.wjcallback-link, div#WJCForm127 button.btn, div#WJCForm129 button.btn,  div#WJCForm131 button.btn, div#WJC132 a.wjcallback-link, div#WJCForm132 button.btn, div#WJC133 a.wjcallback-link, div#WJC134 a.wjcallback-link, div#WJCForm133 button.btn, div#WJCForm134 button.btn {
+    color:#10316B;
+    padding: 12px 18px;
+    background-color: transparent;
+    border: 1px solid #10316B;
+    border-radius: 0;
+    font-size: 16px;
+    line-height: 1.25;
+    font-family: "Montserrat";
+    font-weight: 400;
+    position: relative;
+}
+div#WJC132, div#WJC133, div#WJC134 {
+    margin-top: 20px;
+}
+.pager > li a{
+    position: relative;
+    background-color: transparent;
+}
+.sppb-btn-default:hover, .pager > li a:hover, div#WJC126 a.wjcallback-link:hover, div#WJCForm127 button.btn:hover, div#WJCForm129 button.btn:hover, div#WJCForm131 button.btn:hover, div#WJC132 a.wjcallback-link:hover, div#WJCForm132 button.btn:hover, div#WJC133 a.wjcallback-link:hover, div#WJC134 a.wjcallback-link:hover, div#WJCForm133 button.btn:hover, div#WJCForm134 button.btn:hover{
+    color:#ffffff;
+    background-color: transparent;
+    border: 1px solid #10316B;
+    z-index: 0;
+}
+.sppb-btn-default:before, .pager > li a:before, div#WJC126 a.wjcallback-link:before, div#WJCForm127 button.btn:before, div#WJCForm129 button.btn:before, div#WJCForm131 button.btn:before, div#WJC132 a.wjcallback-link:before, div#WJCForm132 button.btn:before, div#WJC133 a.wjcallback-link:before, div#WJC134 a.wjcallback-link:before, div#WJCForm133 button.btn:before, div#WJCForm134 button.btn:before {
+    content: '';
+    background-color: #10316B;
+    position: absolute;
+    width: 0%;
+    top: 0;
+    left: 0;
+    height: 100%;
+    transition: 0.3s linear;
+    z-index: -1;
+}
+.sppb-btn-default:hover:before, .pager > li a:hover:before, div#WJC126 a.wjcallback-link:hover:before, div#WJCForm127 button.btn:hover:before, div#WJCForm129 button.btn:hover:before, div#WJCForm131 button.btn:hover:before, div#WJC132 a.wjcallback-link:hover:before, div#WJCForm132 button.btn:hover:before, div#WJC133 a.wjcallback-link:hover:before, div#WJC134 a.wjcallback-link:hover:before, div#WJCForm133 button.btn:hover:before, div#WJCForm134 button.btn:hover:before {
+    width: 100%;
+}
+.white-button, .btn-primary, .sppb-btn-primary, .home-slider span.sp-slider-btn-text, div#WJCForm128 button.btn{
+    color:#ffffff;
+    padding: 12px 18px;
+    background-color: transparent;
+    border: 1px solid #ffffff;
+    border-radius: 0;
+    font-size: 16px;
+    line-height: 1.25;
+    font-family: "Montserrat";
+    font-weight: 400;
+    position: relative;
+}
+.white-button:hover, .btn-primary:hover, .sppb-btn-primary:hover, .home-slider span.sp-slider-btn-text:hover, div#WJCForm128 button.btn:hover{
+    color:#10316B;
+    background-color: transparent;
+    border: 1px solid #ffffff;
+}
+.white-button:before, .btn-primary:before, .sppb-btn-primary:before, .home-slider span.sp-slider-btn-text:before, div#WJCForm128 button.btn:before {
+    content: '';
+    background-color: #ffffff;
+    position: absolute;
+    width: 0%;
+    top: 0;
+    left: 0;
+    height: 100%;
+    transition: 0.3s linear;
+    z-index: -1;
+}
+.white-button:hover:before, .btn-primary:hover:before, .sppb-btn-primary:hover:before, .home-slider span.sp-slider-btn-text:hover:before, div#WJCForm128 button.btn:hover:before {
+    width: 100%;
+}
+.view-article .breadcrumb-item.active{
+    display:none;
+}
+.breadcrumb-item.active, li.breadcrumb-item.item-2 {
+    padding: 25px 0px 0px 10px;
+    position: relative;
+}
+.blue-underline:before, li.breadcrumb-item.item-1:before {
+    content: '';
+    background-color: #AE2344;
+    position: absolute;
+    width: 75px;
+    top: 0;
+    left: 0;
+    height: 4px;
+}
+.blue-underline, li.breadcrumb-item.item-1{
+    color:#10316B;
+    padding: 20px 0px 0px 0px;
+    position: relative;
+}
+.blue-underline h1,.blue-underline h2,.blue-underline h3, .white-underline h1, .white-underline h2, .white-underline h3, .white-underline-right h1, .white-underline-right h2, .white-underline-right h3, li.breadcrumb-item.item-1{
+    font-family: 'Montserrat', sans-serif;
+    font-size: 26px;
+    font-weight: bold;
+}
+#sppb-addon-wrapper-1598040062033{
+    margin-top: 25px;
+}
+.white-underline:before{
+    content: '';
+    background-color: #ffffff;
+    position: absolute;
+    width: 75px;
+    top: 0;
+    left: 0;
+    height: 4px;
+}
+.white-underline, .white-underline-right{
+    color:#ffffff;
+    padding: 20px 0px 0px 0px;
+    position: relative;
+}
+.white-underline-right:before{
+    content: '';
+    background-color: #ffffff;
+    position: absolute;
+    width: 75px;
+    top: 0;
+    right: 0;
+    height: 4px;
+}
+.dealer-underline h2{
+    font-size: 24px;
+    font-weight: 500;
+}
+.dealer-bold strong{
+    font-weight: 500;
+    color: #242424;
+    font-family: 'Montserrat', sans-serif;
+}
+.bx-wrapper .bx-pager.bx-default-pager a, .bx-wrapper .bx-pager.bx-default-pager a.active, .bx-wrapper .bx-pager.bx-default-pager a:focus, .bx-wrapper .bx-pager.bx-default-pager a:hover {
+    background-color:#10316B;
+}
+.bx-wrapper .bx-pager{
+    color:#10316B;
+}
+.bx-wrapper{
+    margin-bottom: 0px;
+}
+.tags > li {
+    display: inline-block;
+}
+.tags > li a {
+    background: rgba(3, 69, 191, 0.1);
+    color: #0345bf;
+}
+.tags > li a:hover {
+    background: #001933;
+}
+.article-social-share .social-share-icon ul li a {
+    color: #242424;
+}
+.article-social-share .social-share-icon ul li a:hover, .article-social-share .social-share-icon ul li a:focus {
+    background: #0345bf;
+}
+.pager > li a {
+    border: 1px solid #ededed;
+    color: #242424;
+}
+.sp-reading-progress-bar {
+    background-color: #0345bf;
+}
+.sp-megamenu-parent > li > a {
+    color: #10316B;
+    border-top:2px solid transparent;
+}
+.sp-megamenu-parent > li:hover > a {
+    color: #10316B;
+    border-top:2px solid transparent;
+}
+.sp-megamenu-parent > li > a:after {
+    background: none repeat scroll 0 0 transparent;
+    top: 0;
+    content: "";
+    display: block;
+    height: 2px;
+    left: 50%;
+    position: absolute;
+    background: #10316B;
+    transition: width 0.3s ease 0s, left 0.3s ease 0s;
+    width: 0;
+}
+.sp-megamenu-parent > li:hover > a:after {
+    width: 100%;
+    left: 0;
+}
+.sp-megamenu-parent > li.active > a, .sp-megamenu-parent > li.active:hover > a {
+    color: #10316B;
+    border-top:2px solid #10316B;
+}
+.sp-megamenu-parent .sp-dropdown .sp-dropdown-inner {
+    background: #fff;
+}
+.sp-megamenu-parent .sp-dropdown li.sp-menu-item > a {
+    color: #10316B;
+}
+.sp-megamenu-parent .sp-dropdown li.sp-menu-item > a:hover {
+    color: #AE2344;
+}
+.sp-megamenu-parent .sp-dropdown li.sp-menu-item.active > a {
+    color: #AE2344;
+}
+.sp-megamenu-parent .sp-mega-group > li > a {
+    color: #252525;
+}
+#offcanvas-toggler > .fa {
+    color: #252525;
+    transition: color 400ms, background-color 400ms;
+}
+#offcanvas-toggler > .fa:hover, #offcanvas-toggler > .fa:focus, #offcanvas-toggler > .fa:active {
+    color: #AE2344;
+}
+.offcanvas-menu {
+    background-color: #fff;
+    color: #252525;
+}
+.offcanvas-menu .offcanvas-inner .sp-module ul > li a, .offcanvas-menu .offcanvas-inner .sp-module ul > li span {
+    color: #252525;
+}
+.offcanvas-menu .offcanvas-inner .sp-module ul > li a:hover, .offcanvas-menu .offcanvas-inner .sp-module ul > li span:hover, .offcanvas-menu .offcanvas-inner .sp-module ul > li a:focus, .offcanvas-menu .offcanvas-inner .sp-module ul > li span:focus, .offcanvas-menu .offcanvas-inner .sp-module ul > li.active > a {
+    color: #AE2344;
+}
+.offcanvas-menu .offcanvas-inner .sp-module ul > li.menu-parent > a > .menu-toggler, .offcanvas-menu .offcanvas-inner .sp-module ul > li.menu-parent > .menu-separator > .menu-toggler {
+    color: rgba(37, 37, 37, 0.5);
+}
+.offcanvas-menu .offcanvas-inner .sp-module ul > li ul li a {
+    color: rgba(37, 37, 37, 0.8);
+}
+ul.social-icons > li a:hover {
+    color: #0345bf;
+}
+.sp-page-title {
+    background: #0345bf;
+}
+.layout-boxed .body-innerwrapper {
+    background: #fff;
+}
+.sp-module ul > li > a {
+    color: #242424;
+}
+.sp-module ul > li > a:hover {
+    color: #0345bf;
+}
+.sp-module .latestnews > div > a {
+    color: #242424;
+}
+.sp-module .latestnews > div > a:hover {
+    color: #0345bf;
+}
+.sp-module .tagscloud .tag-name:hover {
+    background: #0345bf;
+}
+.search .btn-toolbar button {
+    background: #0345bf;
+}
+#sp-footer, #sp-bottom {
+    background: #001933;
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+}
+#sp-footer a, #sp-bottom a {
+    color: #fff;
+}
+#sp-footer a:hover, #sp-bottom a:hover, #sp-footer a:active, #sp-bottom a:active, #sp-footer a:focus, #sp-bottom a:focus {
+    color: #AE2344;
+}
+#sp-bottom .sp-module-content .latestnews > li > a > span {
+    color: #fff;
+}
+.sp-comingsoon body {
+    background-color: #0f316b;
+}
+.pagination > li > a, .pagination > li > span {
+    color: #242424;
+}
+.pagination > li > a:hover, .pagination > li > span:hover, .pagination > li > a:focus, .pagination > li > span:focus {
+    color: #242424;
+}
+.pagination > .active > a, .pagination > .active > span {
+    border-color: #0f316b;
+    background-color: #0f316b;
+}
+.pagination > .active > a:hover, .pagination > .active > span:hover, .pagination > .active > a:focus, .pagination > .active > span:focus {
+    border-color: #0f316b;
+    background-color: transparent;
+    color:#0f316b;
+}
+}
+.error-code, .coming-soon-number {
+    color: #0f316b;
+}
