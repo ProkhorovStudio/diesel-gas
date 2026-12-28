@@ -1,0 +1,174 @@
+#dealers_map .form-select .select2-container--default .select2-selection--single {
+    background-color: #fff;
+    border-color: #C4C4C4;
+    border-radius: 8px;
+    height: 55px;
+    padding: 13px 20px 0;
+    position: relative;
+    z-index: 4;
+}
+
+#dealers_map .select2-container{
+    margin-left: 50px;
+}
+.content-dealers{
+    width: 90%;
+    margin: 0 auto;
+    padding: 0 15px;
+    max-width: 1570px;
+}
+#dealers_map .form-checkbox input[type="checkbox"]:checked + .form-checkbox__wrapper .form-checkbox__icon {
+    background: #004E9E;
+    border-color: #004E9E;
+}
+#dealers_map .form-checkbox__icon {
+    width: 20px;
+    min-width: 20px;
+    height: 20px;
+    border: 2px solid #B4B4B4;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    -webkit-transition: 0.3s;
+    transition: 0.3s;
+    margin-top: 2px;
+}
+#dealers_map .g-row_middle {
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+}
+#dealers_map .g-row {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    margin: 0 -15px;
+}
+#dealers_map .g-col {
+    padding: 0 15px;
+}
+#dealers_map .g-col_full {
+    -webkit-box-flex: 1;
+    -ms-flex-positive: 1;
+    flex-grow: 1;
+    min-width: 0;
+}
+#dealers_map .map-sorting__select {
+    min-width: 310px;
+}
+#dealers_map  .form__wrapper {
+    position: relative;
+    width: 370px;
+    margin-bottom: 20px;
+}
+#dealers_map .form-checkbox {
+    display: inline-block;
+    cursor: pointer;
+    font-size: 1.125rem;
+}
+#dealers_map .form-checkbox input[type="checkbox"] {
+    opacity: 0;
+    visibility: hidden;
+    position: absolute;
+    left: -99999px;
+}
+#dealers_map .form-checkbox__wrapper {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+}
+#dealers_map .js-map-balloon-close{
+    border: none;
+    background: none;
+    float: right;
+    cursor: pointer;
+}
+#dealers_map .form-select .select2-container--default .select2-selection--single .select2-selection__arrow {
+    top: 50%;
+    margin-top: -8px;
+    right: 20px;
+    width: 16px;
+    height: 16px;
+    font-family: 'icomoon' !important;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    font-size: 1rem;
+    speak: never;
+    font-style: normal;
+    font-weight: normal;
+    font-variant: normal;
+    text-transform: none;
+    line-height: 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-transition: 0.3s;
+    transition: 0.3s;
+    color: #AAAAAA;
+}
+#dealers_map .placemark__item{
+    font-size: 14px;
+    display: flex;
+    align-items: baseline;
+    margin-bottom: 8px;
+}
+#location-map.map {
+    height: 566px;
+}
+#location-map .placemark__wrapper {
+    width: 100%;
+    background-color: #fff;
+    padding: 11px 15px 11px 15px;
+    max-width: 535px;
+    height: 100%;
+}
+#location-map .placemark > ymaps {
+    border-radius: 10px;
+    -webkit-box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.25);
+    box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.25);
+}
+#location-map .placemark__title_new {
+    color: #1e4293;
+    font-size: 23px;
+    font-weight: bold;
+    text-align: center;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+#location-map .placemark__text {
+    font-size: 14px;
+}
+
+#location-map .placemark__text {
+    display: block;
+    width: 100%;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
