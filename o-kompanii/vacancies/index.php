@@ -2,6 +2,38 @@
 require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/header.php");
 $APPLICATION->SetPageProperty("title", "ВАКАНСИИ");
 $APPLICATION->SetTitle("Вакансии");
+
+\Bitrix\Main\Loader::includeModule('iblock');
+
+/**
+ * Список вакансий (название => ID элемента) из инфоблока ID = 7
+ * для выпадающего списка "Должность" в форме отклика
+ */
+$vacancies = array();
+
+$cache = \Bitrix\Main\Data\Cache::createInstance();
+$cacheId = 'VACANCIES_SELECT_IBLOCK_7';
+$cacheDir = '/vacancies-select';
+
+if ($cache->initCache(3600, $cacheId, $cacheDir))
+{
+	$vacancies = $cache->getVars();
+}
+elseif ($cache->startDataCache())
+{
+	$res = CIBlockElement::GetList(
+		array('SORT' => 'ASC', 'NAME' => 'ASC'),
+		array('IBLOCK_ID' => 7, 'ACTIVE' => 'Y', 'CHECK_PERMISSIONS' => 'N'),
+		false,
+		false,
+		array('ID', 'NAME')
+	);
+	while ($ob = $res->GetNext())
+	{
+		$vacancies[$ob['ID']] = $ob['NAME'];
+	}
+	$cache->endDataCache($vacancies);
+}
 ?>
 
     <div id="sp-page-builder" class="sp-page-builder  page-13">
@@ -89,19 +121,12 @@ $APPLICATION->SetTitle("Вакансии");
                                                                     </div>
 
                                                                     <div class="select">
-                                                                        <select name="DOLGNOST" onchange="document.getElementById('WJCForm131_vacanc').value =value ; ">
-                                                                            <option value="Должность">Должность</option>
-                                                                            <option value="Инженер-электронщик / Инженер-схемотехник">
-                                                                                Инженер-электронщик /
-                                                                                Инженер-схемотехник
-                                                                            </option>
-                                                                            <option value="Инженер-конструктор 2-й категории">
-                                                                                Инженер-конструктор 2-й категории
-                                                                            </option>
-                                                                            <option value="Автомеханик /Автослесарь /Механик-автослесарь">
-                                                                                Автомеханик /Автослесарь
-                                                                                /Механик-автослесарь
-                                                                            </option>
+                                                                        <select name="VACANCY_ID" id="WJCForm131_vacancy"
+                                                                                onchange="document.getElementById('WJCForm131_vacanc').value = this.options[this.selectedIndex].text;">
+                                                                            <option value="">Должность</option>
+                                                                            <?foreach ($vacancies as $vacancyId => $vacancyName):?>
+                                                                                <option id-param="<?=$vacancyId?>" value="<?=htmlspecialcharsbx($vacancyName)?>"><?=htmlspecialcharsbx($vacancyName)?></option>
+                                                                            <?endforeach;?>
                                                                         </select>
                                                                         <input type="text" placeholder="Должность"
                                                                                value="" class="inputbox form-control"
@@ -548,4 +573,22 @@ $APPLICATION->SetTitle("Вакансии");
             background-color: #001933;
         }
     </style>
+
+<script>
+
+    // 1. Что за элемент реально получает клик
+    document.addEventListener('click', function(e){
+        console.log('TARGET:', e.target);
+        console.log('CLOSEST .wjcallback-link:', e.target.closest('.wjcallback-link'));
+    }, true);
+
+    // 2. Есть ли уже ваш обработчик? Проверим, срабатывает ли capture
+    document.addEventListener('click', function(e){
+        if (e.target.closest('.wjcallback-link')) {
+            console.log('CAPTURE HIT — мой обработчик жив');
+        }
+    }, true);
+
+</script>
+
 <? require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/footer.php"); ?>

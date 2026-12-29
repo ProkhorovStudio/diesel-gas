@@ -20,7 +20,7 @@ $this->setFrameMode(true);
 	$this->AddDeleteAction($arItem['ID'], $arItem['DELETE_LINK'], CIBlock::GetArrayByID($arItem["IBLOCK_ID"], "ELEMENT_DELETE"), array("CONFIRM" => GetMessage('CT_BNL_ELEMENT_DELETE_CONFIRM')));
 	?>
 
-	<div class="sppb-panel sppb-panel-modern" id="<?=$this->GetEditAreaId($arItem['ID']);?>">
+	<div class="sppb-panel sppb-panel-modern" id="<?=$this->GetEditAreaId($arItem['ID']);?>" id-vacansies="<?=$arItem['ID']?>">
   <div class="sppb-panel-heading" id="sppb-ac-heading-1632747083968-key-0" aria-expanded="true" aria-controls="sppb-ac-content-1632747083968-key-0">
     <span class="sppb-panel-title" aria-label="<?=$arItem['NAME']?>"><?=$arItem['NAME']?></span>
     <span class="sppb-toggle-direction" aria-label="Toggle Direction Icon 1"><i class="fa fa-chevron-right" aria-hidden="true"></i></span></div>
@@ -72,7 +72,7 @@ $this->setFrameMode(true);
           <div class="sppb-addon sppb-addon-module ">
             <div class="sppb-addon-content">
               <div id="WJC134" data-id="134" data-itemid="226" class="wjcallback ">
-                <a class="wjcallback-link" href="#">ОСТАВИТЬ ЗАЯВКУ</a>
+                <a class="wjcallback-link" href="#" data-id="<?=$arItem['ID']?>">ОСТАВИТЬ ЗАЯВКУ</a>
               </div>
             </div>
           </div>

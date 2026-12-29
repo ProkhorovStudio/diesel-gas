@@ -4,7 +4,48 @@
  * @copyright Copyright (c) 2010 - 2018 JoomShaper
  * @license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPLv2 or Later
 */
+(function () {
+    function init() {
+        var form   = document.getElementById('WJCForm131');
+        var select = document.getElementById('WJCForm131_vacancy');
+        var hidden = document.getElementById('WJCForm131_vacanc');
 
+        if (!form || !select) {
+            console.warn('форма или select не найдены');
+            return;
+        }
+
+        window.addEventListener('click', function (e) {
+            var link = e.target.closest && e.target.closest('.wjcallback-link');
+            if (!link) return;
+
+            e.preventDefault();
+            e.stopPropagation();
+            e.stopImmediatePropagation();
+
+            var id = link.getAttribute('data-id');
+            var option = id ? select.querySelector('option[id-param="' + id + '"]') : null;
+
+            if (option) {
+                select.value = option.value;
+                if (hidden) hidden.value = option.textContent.trim();
+                select.dispatchEvent(new Event('change', { bubbles: true }));
+            }
+
+            var offsetTop = form.getBoundingClientRect().top + window.pageYOffset - 80;
+            window.scrollTo({ top: offsetTop, behavior: 'smooth' });
+
+            form.classList.add('wjc-highlight');
+            setTimeout(function () { form.classList.remove('wjc-highlight'); }, 1500);
+        }, true);
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+})();
 jQuery(function ($) {
 
 
@@ -208,10 +249,10 @@ jQuery(function ($) {
     })
 
 
-    $('.wjcallback-link').click(function(e){
+    /*$('.wjcallback-link').click(function(e){
         e.preventDefault();
         $('#wjcallback-modal').addClass('show');
-    })
+    })*/
 
     $('#wjcallback-modal .close').click(function(e){
         e.preventDefault();

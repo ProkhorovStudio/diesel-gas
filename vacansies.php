@@ -48,9 +48,6 @@ curl_close($ch);
 // Обработка ответа
 $responseKeys = json_decode($response, true);
 
-addMessage2Log($responseKeys);
-
-
 
 $message = "";
 
