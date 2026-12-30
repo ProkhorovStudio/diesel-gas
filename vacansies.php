@@ -20,7 +20,7 @@ $dolgnost = $request->getPost('DOLGNOST');
 // --- Валидация Yandex SmartCaptcha ---
 $captcha = $request->getPost('smart-token');
 
-$secretKey = "ysc2_iz0mEEeReLOlB6icSa4QzCjYGbcW6EfHCpAMTnVQe643b705";
+$secretKey = require '/home/c/cz148277/secret_key.php';
 $ip = $_SERVER['REMOTE_ADDR'];
 
 $data = array(
