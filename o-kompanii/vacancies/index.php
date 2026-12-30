@@ -92,7 +92,7 @@ elseif ($cache->startDataCache())
 
 
                                                                     <div class="inputcont name">
-                                                                        <input type="text" placeholder="Имя *" value=""
+                                                                        <input required type="text" placeholder="Имя *" value=""
                                                                                class="inputbox required form-control"
                                                                                data-error="Укажите ваше имя"
                                                                                id="WJCForm131_name"
@@ -101,13 +101,13 @@ elseif ($cache->startDataCache())
 
 
                                                                     <div class="inputcont surname">
-                                                                        <input type="text" placeholder="Фамилия"
+                                                                        <input required type="text" placeholder="Фамилия *"
                                                                                value="" class="inputbox required form-control"
                                                                                data-error="Укажите вашу фамилию" id="WJCForm131_surname"
                                                                                name="FAM">
                                                                     </div>
                                                                     <div class="inputcont dateofbirth">
-                                                                        <label for="date">Дата рождения: </label>
+                                                                        <label for="date">Дата рождения *: </label>
                                                                         <input required type="date" id="WJCForm131_dateofbirth"
                                                                                name="BIRTH"
                                                                                placeholder="dd-mm-yyyy" value=""
@@ -115,7 +115,7 @@ elseif ($cache->startDataCache())
                                                                     </div>
 
                                                                     <div class="inputcont town">
-                                                                        <input required type="text" placeholder="Город" value=""
+                                                                        <input required type="text" placeholder="Город *" value=""
                                                                                class="inputbox form-control"
                                                                                data-error="" id="WJCForm131_town"
                                                                                name="CITY">
@@ -129,7 +129,7 @@ elseif ($cache->startDataCache())
                                                                                 <option id-param="<?=$vacancyId?>" value="<?=htmlspecialcharsbx($vacancyName)?>"><?=htmlspecialcharsbx($vacancyName)?></option>
                                                                             <?endforeach;?>
                                                                         </select>
-                                                                        <input type="text" placeholder="Должность"
+                                                                        <input type="text" placeholder="Должность *"
                                                                                value="" class="inputbox form-control"
                                                                                data-error="" id="WJCForm131_vacanc"
                                                                                name="DOLGNOST"
@@ -138,7 +138,7 @@ elseif ($cache->startDataCache())
 
 
                                                                     <div class="inputcont phone">
-                                                                        <input type="text" placeholder="Телефон *"
+                                                                        <input required  type="text" placeholder="Телефон *"
                                                                                value=""
                                                                                class="inputbox required form-control"
                                                                                data-error="Укажите ваш телефон"
@@ -147,7 +147,7 @@ elseif ($cache->startDataCache())
                                                                     </div>
 
                                                                     <div class="inputcont email">
-                                                                        <input type="text" placeholder="Email *"
+                                                                        <input required type="text" placeholder="Email *"
                                                                                value=""
                                                                                class="inputbox required form-control"
                                                                                data-error="Email не указан или указан в неправильном формате"
