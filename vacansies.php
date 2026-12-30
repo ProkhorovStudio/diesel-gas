@@ -20,7 +20,7 @@ $dolgnost = $request->getPost('DOLGNOST');
 // --- Валидация Yandex SmartCaptcha ---
 $captcha = $request->getPost('smart-token');
 
-$secretKey = require '/home/c/cz148277/secret_key.php';
+$secretKey = require __DIR__ . '/../secret_key.php';
 $ip = $_SERVER['REMOTE_ADDR'];
 
 $data = array(
@@ -44,10 +44,6 @@ curl_close($ch);
 $responseKeys = json_decode($response, true);
 
 
-addMessage2Log($responseKeys);
-
-exit();
-
 if (!isset($responseKeys['status']) || $responseKeys['status'] !== 'ok') {
     echo json_encode(['error' => 'Captcha verification failed']);
     exit;
@@ -55,7 +51,6 @@ if (!isset($responseKeys['status']) || $responseKeys['status'] !== 'ok') {
 // --- Конец валидации ---
 
 $message = "";
-
 $qr = array(
     'fields' => [],
     'params' => array("REGISTER_SONET_EVENT" => "Y")
