@@ -124,7 +124,7 @@ elseif ($cache->startDataCache())
                                                                     <div class="select">
                                                                         <select required name="VACANCY_ID" id="WJCForm131_vacancy"
                                                                                 onchange="document.getElementById('WJCForm131_vacanc').value = this.options[this.selectedIndex].text;">
-                                                                            <option value="">Должность</option>
+                                                                            <option value="">Должность *</option>
                                                                             <?foreach ($vacancies as $vacancyId => $vacancyName):?>
                                                                                 <option id-param="<?=$vacancyId?>" value="<?=htmlspecialcharsbx($vacancyName)?>"><?=htmlspecialcharsbx($vacancyName)?></option>
                                                                             <?endforeach;?>
