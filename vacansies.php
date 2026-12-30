@@ -11,7 +11,7 @@ $name     = $request->getPost('NAME');
 $lastname = $request->getPost('FAM');
 $birthday = $request->getPost('BIRTH');
 $phone    = $request->getPost('PHONE');
-$email    = $request->getPost('EMAIL');
+$email    = $request->getPost('EMAILl');
 $text     = $request->getPost('TEXT');
 $city     = $request->getPost('CITY');
 $company  = $request->getPost('COMPANY');
@@ -62,6 +62,7 @@ $qr['fields']['TITLE'] = "Отклик на вакансию с сайта diese
 $qr['fields']['NAME'] = $name;
 $qr['fields']['LAST_NAME'] = $lastname;
 $qr['fields']['BIRTHDATE'] = $birthday;
+$qr['fields']['UF_CRM_1631774679371'] = $city;
 
 $qr['fields']["PHONE"] = array(
     "n0" => array(
