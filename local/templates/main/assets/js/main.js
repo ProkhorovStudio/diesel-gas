@@ -48,6 +48,51 @@
 })();
 jQuery(function ($) {
 
+    let widgetId;
+
+// 2. Функция, вызываемая после загрузки скрипта SmartCaptcha
+    function onloadFunction() {
+        if (!window.smartCaptcha) {
+            return;
+        }
+        // Рендерим невидимый виджет в скрытом контейнере
+        widgetId = window.smartCaptcha.render('smartcaptcha-container', {
+            sitekey: 'ysc1_iz0mEEeReLOlB6icSa4QBF6LHyljvlQzqWFX6tsMad474296', // ваш клиентский ключ
+            invisible: true, // невидимая капча
+            callback: callback // функция, которая получит токен
+        });
+    }
+
+// 3. Обработчик получения токена
+    function callback(token) {
+        if (typeof token === 'string' && token.length > 0) {
+            // Отправляем форму с токеном
+            sendForm(token);
+        }
+    }
+
+// 4. Отправка формы (ваша логика с AJAX)
+    function sendForm(token) {
+        var form = $('#WJCForm131 form');
+        $.ajax({
+            type: "POST",
+            url: "/vacansies.php",
+            data: form.serialize() + '&smart-token=' + encodeURIComponent(token), // добавляем токен
+            success: function (datainfo) {
+                if (datainfo) {
+                    $('#WJCForm131 .message-container').html('<p style="padding:50px;">Спасибо! Мы скоро свяжемся с вами</p>');
+                    $('#WJCForm131 .modal-footer').hide();
+                } else {
+                    alert('Произошла ошибка, обратитесь к администратору.');
+                }
+            }
+        });
+    }
+
+
+
+
+
 
     $('#WJCForm128_tos input').click(function(e){
 
@@ -95,29 +140,14 @@ jQuery(function ($) {
     })
 
 
-    $('#WJCForm131 form').submit(function(e){
+    $('#WJCForm131 form').submit(function(e) {
         e.preventDefault();
-        var form = $(this);
-			grecaptcha.ready(function() {
-					grecaptcha.execute('6Lf4Z-grAAAAAMxcwxzutQwOHxoGv41SowOy9uJQ', {action: 'homepage'}).then(function(token) {
-						document.getElementById('g-recaptcha-response').value=token;
-						$.ajax({
-        				type: "POST",
-        				url: "/vacansies.php",
-        				data: form.serialize()
-        
-        			}).done(function (datainfo) {
-        				if (datainfo) {
-            				$('#WJCForm131 .message-container').html('<p style="padding:50px;">Спасибо! Мы скоро свяжемся с вами</p>');
-            				$('#WJCForm131 .modal-footer').hide();
-        				} else {
-        					alert('Произошла ошибка, обратитесь к администратору.');
-        				}
-        			});
-					});
-				});
-
-    })
+        if (!window.smartCaptcha) {
+            return;
+        }
+        // Запускаем проверку SmartCaptcha — она вызовет callback(token) при успехе
+        window.smartCaptcha.execute(widgetId);
+    });
     
     $('#WJCForm128 form').submit(function(e){
         e.preventDefault();

@@ -89,7 +89,7 @@ elseif ($cache->startDataCache())
 
                                                                 <div class="modal-body message-container">
 
-
+                                                                    <div id="smartcaptcha-container"></div>
                                                                     <div class="inputcont name">
                                                                         <input type="text" placeholder="Имя *" value=""
                                                                                class="inputbox required form-control"
@@ -574,21 +574,5 @@ elseif ($cache->startDataCache())
         }
     </style>
 
-<script>
-
-    // 1. Что за элемент реально получает клик
-    document.addEventListener('click', function(e){
-        console.log('TARGET:', e.target);
-        console.log('CLOSEST .wjcallback-link:', e.target.closest('.wjcallback-link'));
-    }, true);
-
-    // 2. Есть ли уже ваш обработчик? Проверим, срабатывает ли capture
-    document.addEventListener('click', function(e){
-        if (e.target.closest('.wjcallback-link')) {
-            console.log('CAPTURE HIT — мой обработчик жив');
-        }
-    }, true);
-
-</script>
 
 <? require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/footer.php"); ?>

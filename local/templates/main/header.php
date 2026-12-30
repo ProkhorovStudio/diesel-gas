@@ -21,6 +21,7 @@ CJSCore::Init(array("fx"));
         <script data-skip-moving="true" src="https://www.google.com/recaptcha/api.js?render=6Lf4Z-grAAAAAMxcwxzutQwOHxoGv41SowOy9uJQ"></script>
 		<?$APPLICATION->ShowHead();?>
         <script src="https://api-maps.yandex.ru/2.1/?apikey=46907aed-0cd1-4fcf-baf0-7525ed88b9aa&lang=ru_RU"></script>
+        <script src="https://smartcaptcha.cloud.yandex.ru/captcha.js?render=onload&onload=onloadFunction" defer></script>
 
         <?
             /*CSS стили*/
