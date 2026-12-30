@@ -3,7 +3,7 @@
  * @author JoomShaper https://www.joomshaper.com
  * @copyright Copyright (c) 2010 - 2018 JoomShaper
  * @license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPLv2 or Later
-*/
+ */
 (function () {
     function init() {
         var form   = document.getElementById('WJCForm131');
@@ -46,53 +46,63 @@
         init();
     }
 })();
-jQuery(function ($) {
 
-    let widgetId;
+// === Глобальные функции для Yandex SmartCaptcha ===
+// Должны быть в глобальной области, т.к. captcha.js?onload=onloadFunction
+// вызывает функцию по имени из window.
+let widgetId;
 
-// 2. Функция, вызываемая после загрузки скрипта SmartCaptcha
-    function onloadFunction() {
-        if (!window.smartCaptcha) {
-            return;
-        }
-        // Рендерим невидимый виджет в скрытом контейнере
-        widgetId = window.smartCaptcha.render('smartcaptcha-container', {
-            sitekey: 'ysc1_iz0mEEeReLOlB6icSa4QBF6LHyljvlQzqWFX6tsMad474296', // ваш клиентский ключ
-            invisible: true, // невидимая капча
-            callback: callback // функция, которая получит токен
-        });
+function onloadFunction() {
+    if (!window.smartCaptcha) {
+        return;
     }
 
-// 3. Обработчик получения токена
-    function callback(token) {
-        if (typeof token === 'string' && token.length > 0) {
-            // Отправляем форму с токеном
-            sendForm(token);
-        }
-    }
-
-// 4. Отправка формы (ваша логика с AJAX)
-    function sendForm(token) {
-        var form = $('#WJCForm131 form');
-        $.ajax({
-            type: "POST",
-            url: "/vacansies.php",
-            data: form.serialize() + '&smart-token=' + encodeURIComponent(token), // добавляем токен
-            success: function (datainfo) {
-                if (datainfo) {
-                    $('#WJCForm131 .message-container').html('<p style="padding:50px;">Спасибо! Мы скоро свяжемся с вами</p>');
-                    $('#WJCForm131 .modal-footer').hide();
-                } else {
-                    alert('Произошла ошибка, обратитесь к администратору.');
-                }
+    widgetId = window.smartCaptcha.render('smartcaptcha-container', {
+        sitekey: 'ysc1_iz0mEEeReLOlB6icSa4QBF6LHyljvlQzqWFX6tsMad474296',
+        invisible: true,
+        callback: function (token) {
+            if (typeof token !== 'string' || !token.length) {
+                return;
             }
-        });
+            sendVacancyForm(token);
+        }
+    });
+}
+
+function sendVacancyForm(token) {
+    var form = document.querySelector('#WJCForm131 form');
+    if (!form) {
+        return;
     }
 
+    var data = new FormData(form);
+    data.append('smart-token', token);
 
+    fetch('/vacansies.php', {
+        method: 'POST',
+        body: data
+    })
+        .then(function (r) { return r.json(); })
+        .then(function (datainfo) {
+            if (datainfo) {
+                var msg = document.querySelector('#WJCForm131 .message-container');
+                if (msg) {
+                    msg.innerHTML = '<p style="padding:50px;">Спасибо! Мы скоро свяжемся с вами</p>';
+                }
+                var footer = document.querySelector('#WJCForm131 .modal-footer');
+                if (footer) {
+                    footer.style.display = 'none';
+                }
+            } else {
+                alert('Произошла ошибка, обратитесь к администратору.');
+            }
+        })
+        .catch(function () {
+            alert('Произошла ошибка, обратитесь к администратору.');
+        });
+}
 
-
-
+jQuery(function ($) {
 
     $('#WJCForm128_tos input').click(function(e){
 
@@ -142,125 +152,125 @@ jQuery(function ($) {
 
     $('#WJCForm131 form').submit(function(e) {
         e.preventDefault();
-        if (!window.smartCaptcha) {
+        if (!window.smartCaptcha || widgetId === undefined) {
+            console.warn('SmartCaptcha ещё не готов');
             return;
         }
-        // Запускаем проверку SmartCaptcha — она вызовет callback(token) при успехе
         window.smartCaptcha.execute(widgetId);
     });
-    
+
     $('#WJCForm128 form').submit(function(e){
         e.preventDefault();
         var form = $(this);
-        
+
         grecaptcha.ready(function() {
-					grecaptcha.execute('6Lf4Z-grAAAAAMxcwxzutQwOHxoGv41SowOy9uJQ', {action: 'homepage'}).then(function(token) {
-						document.getElementById('g-recaptcha-response').value=token;
-					$.ajax({
-        				type: "POST",
-        				url: "/form.php",
-        				data: form.serialize()
-        
-        			}).done(function (datainfo) {
-        				if (datainfo) {
-            				$('#WJCForm128 .message-container').html('Спасибо! Мы скоро свяжемся с вами');
-            				$('#WJCForm128 .modal-footer').hide();
-        				} else {
-        					alert('Произошла ошибка, обратитесь к администратору.');
-        				}
-        			});
-					});
-				});
-			
+            grecaptcha.execute('6Lf4Z-grAAAAAMxcwxzutQwOHxoGv41SowOy9uJQ', {action: 'homepage'}).then(function(token) {
+                document.getElementById('g-recaptcha-response').value=token;
+                $.ajax({
+                    type: "POST",
+                    url: "/form.php",
+                    data: form.serialize()
+
+                }).done(function (datainfo) {
+                    if (datainfo) {
+                        $('#WJCForm128 .message-container').html('Спасибо! Мы скоро свяжемся с вами');
+                        $('#WJCForm128 .modal-footer').hide();
+                    } else {
+                        alert('Произошла ошибка, обратитесь к администратору.');
+                    }
+                });
+            });
+        });
+
 
     })
-    
+
     $('#WJCForm129 form').submit(function(e){
         e.preventDefault();
         var form = $(this);
-        
+
         grecaptcha.ready(function() {
-					grecaptcha.execute('6Lf4Z-grAAAAAMxcwxzutQwOHxoGv41SowOy9uJQ', {action: 'homepage'}).then(function(token) {
-						document.getElementById('g-recaptcha-response').value=token;
-					$.ajax({
-        				type: "POST",
-        				url: "/form.php",
-        				data: form.serialize()
-        
-        			}).done(function (datainfo) {
-        				if (datainfo) {
-            				$('#WJCForm129 .message-container').html('<p style="padding:50px;">Спасибо! Мы скоро свяжемся с вами</p>');
-            				$('#WJCForm129 .modal-footer').hide();
-        				} else {
-        					alert('Произошла ошибка, обратитесь к администратору.');
-        				}
-        			});
-					});
-				});
-        
-        
-			
+            grecaptcha.execute('6Lf4Z-grAAAAAMxcwxzutQwOHxoGv41SowOy9uJQ', {action: 'homepage'}).then(function(token) {
+                document.getElementById('g-recaptcha-response').value=token;
+                $.ajax({
+                    type: "POST",
+                    url: "/form.php",
+                    data: form.serialize()
+
+                }).done(function (datainfo) {
+                    if (datainfo) {
+                        $('#WJCForm129 .message-container').html('<p style="padding:50px;">Спасибо! Мы скоро свяжемся с вами</p>');
+                        $('#WJCForm129 .modal-footer').hide();
+                    } else {
+                        alert('Произошла ошибка, обратитесь к администратору.');
+                    }
+                });
+            });
+        });
+
+
+
 
     })
-    
-    
+
+
     $('#WJCForm127 form').submit(function(e){
         e.preventDefault();
         var form = $(this);
-        
+
         grecaptcha.ready(function() {
-					grecaptcha.execute('6Lf4Z-grAAAAAMxcwxzutQwOHxoGv41SowOy9uJQ', {action: 'homepage'}).then(function(token) {
-						document.getElementById('g-recaptcha-response').value=token;
-						$.ajax({
-            				type: "POST",
-            				url: "/form.php",
-            				data: form.serialize()
-            
-            			}).done(function (datainfo) {
-            				if (datainfo) {
-                				$('#WJCForm127 .message-container').html('Спасибо! Мы скоро свяжемся с вами');
-                				$('#WJCForm127 .modal-footer').hide();
-            				} else {
-            					alert('Произошла ошибка, обратитесь к администратору.');
-            				}
-            			});
-					});
-				});
+            grecaptcha.execute('6Lf4Z-grAAAAAMxcwxzutQwOHxoGv41SowOy9uJQ', {action: 'homepage'}).then(function(token) {
+                document.getElementById('g-recaptcha-response').value=token;
+                $.ajax({
+                    type: "POST",
+                    url: "/form.php",
+                    data: form.serialize()
+
+                }).done(function (datainfo) {
+                    if (datainfo) {
+                        $('#WJCForm127 .message-container').html('Спасибо! Мы скоро свяжемся с вами');
+                        $('#WJCForm127 .modal-footer').hide();
+                    } else {
+                        alert('Произошла ошибка, обратитесь к администратору.');
+                    }
+                });
+            });
+        });
 
 
     })
-    
 
-    
-     $('#WJCForm126 form').submit(function(e){
+
+
+    $('#WJCForm126 form').submit(function(e){
         e.preventDefault();
         var form = $(this);
-        
+
         grecaptcha.ready(function() {
-					grecaptcha.execute('6Lf4Z-grAAAAAMxcwxzutQwOHxoGv41SowOy9uJQ', {action: 'homepage'}).then(function(token) {
-						document.getElementById('g-recaptcha-response').value=token;
-    					$.ajax({
-            				type: "POST",
-            				url: "/form.php",
-            				data: form.serialize()
-            
-            			}).done(function (datainfo) {
-            				if (datainfo) {
-                				$('#WJCForm126 .modal-body').html('Спасибо! Мы скоро свяжемся с вами');
-                				$('#WJCForm126 .modal-footer').hide();
-            				} else {
-            					alert('Произошла ошибка, обратитесь к администратору.');
-            				}
-            			});
-					});
-				});
-			
+            grecaptcha.execute('6Lf4Z-grAAAAAMxcwxzutQwOHxoGv41SowOy9uJQ', {action: 'homepage'}).then(function(token) {
+                document.getElementById('g-recaptcha-response').value=token;
+                $.ajax({
+                    type: "POST",
+                    url: "/form.php",
+                    data: form.serialize()
+
+                }).done(function (datainfo) {
+                    if (datainfo) {
+                        $('#WJCForm126 .modal-body').html('Спасибо! Мы скоро свяжемся с вами');
+                        $('#WJCForm126 .modal-footer').hide();
+                    } else {
+                        alert('Произошла ошибка, обратитесь к администратору.');
+                    }
+                });
+            });
+        });
+
 
     })
-    
-    
-    
-    
+
+
+
+
     $('.sppb-panel-modern').each(function(){
         $(this).click(function(){
             if($('.sppb-panel-heading',this).hasClass('active')){
@@ -270,11 +280,11 @@ jQuery(function ($) {
             else{
                 $('.sppb-panel-heading',this).addClass('active');
                 $('.sppb-panel-collapse',this).slideDown();
-                
+
             }
-            
-            
-            
+
+
+
         })
     })
 
@@ -357,7 +367,7 @@ jQuery(function ($) {
         event.preventDefault();
         $('.offcanvas-init').removeClass('offcanvas-active');
     });
-    
+
     $(document).on('click', '.offcanvas-inner .menu-toggler', function(event){
         event.preventDefault();
         $(this).closest('.menu-parent').toggleClass('menu-parent-open').find('>.menu-child').slideToggle(400);
@@ -406,99 +416,99 @@ jQuery(function ($) {
     //  Cookie consent
     $('.sp-cookie-allow').on('click', function(event) {
         event.preventDefault();
-        
+
         var date = new Date();
         date.setTime(date.getTime() + (30 * 24 * 60 * 60 * 1000));
-        var expires = "; expires=" + date.toGMTString();               
+        var expires = "; expires=" + date.toGMTString();
         document.cookie = "spcookie_status=ok" + expires + "; path=/";
 
         $(this).closest('.sp-cookie-consent').fadeOut();
     });
 
     $(".btn-group label:not(.active)").click(function()
-		{
-			var label = $(this);
-			var input = $('#' + label.attr('for'));
-            
-			if (!input.prop('checked')) {
-				label.closest('.btn-group').find("label").removeClass('active btn-success btn-danger btn-primary');
-				if (input.val() === '') {
-					label.addClass('active btn-primary');
-				} else if (input.val() == 0) {
-					label.addClass('active btn-danger');
-				} else {
-					label.addClass('active btn-success');
-				}
-				input.prop('checked', true);
-				input.trigger('change');
-            }
-            var parent = $(this).parents('#attrib-helix_ultimate_blog_options'); 
-            if( parent ){ 
-                showCategoryItems( parent, input.val() )
-            }
-		});
-		$(".btn-group input[checked=checked]").each(function()
-		{
-			if ($(this).val() == '') {
-				$("label[for=" + $(this).attr('id') + "]").addClass('active btn btn-primary');
-			} else if ($(this).val() == 0) {
-				$("label[for=" + $(this).attr('id') + "]").addClass('active btn btn-danger');
-			} else {
-				$("label[for=" + $(this).attr('id') + "]").addClass('active btn btn-success');
-            }
-            var parent = $(this).parents('#attrib-helix_ultimate_blog_options'); 
-            if( parent ){
-                parent.find('*[data-showon]').each( function() {
-                    $(this).hide();
-                })
-            }
-        });
-        
+    {
+        var label = $(this);
+        var input = $('#' + label.attr('for'));
 
-        function showCategoryItems(parent, value){
-            var controlGroup = parent.find('*[data-showon]'); 
-            controlGroup.each( function() {
-                var data = $(this).attr('data-showon')
-                data = typeof data !== 'undefined' ? JSON.parse( data ) : []
-                if( data.length > 0 ){
-                    if(typeof data[0].values !== 'undefined' && data[0].values.includes( value )){
-                        $(this).slideDown();
-                    }else{
-                        $(this).hide();
-                    }
-                }
+        if (!input.prop('checked')) {
+            label.closest('.btn-group').find("label").removeClass('active btn-success btn-danger btn-primary');
+            if (input.val() === '') {
+                label.addClass('active btn-primary');
+            } else if (input.val() == 0) {
+                label.addClass('active btn-danger');
+            } else {
+                label.addClass('active btn-success');
+            }
+            input.prop('checked', true);
+            input.trigger('change');
+        }
+        var parent = $(this).parents('#attrib-helix_ultimate_blog_options');
+        if( parent ){
+            showCategoryItems( parent, input.val() )
+        }
+    });
+    $(".btn-group input[checked=checked]").each(function()
+    {
+        if ($(this).val() == '') {
+            $("label[for=" + $(this).attr('id') + "]").addClass('active btn btn-primary');
+        } else if ($(this).val() == 0) {
+            $("label[for=" + $(this).attr('id') + "]").addClass('active btn btn-danger');
+        } else {
+            $("label[for=" + $(this).attr('id') + "]").addClass('active btn btn-success');
+        }
+        var parent = $(this).parents('#attrib-helix_ultimate_blog_options');
+        if( parent ){
+            parent.find('*[data-showon]').each( function() {
+                $(this).hide();
             })
         }
+    });
 
-        $(window).on('scroll', function(){
-            var scrollBar = $(".sp-reading-progress-bar");
-            if( scrollBar.length > 0 ){
-                var s = $(window).scrollTop(),
-                    d = $(document).height(),
-                    c = $(window).height();
-                var scrollPercent = (s / (d - c)) * 100;
-                const postition = scrollBar.data('position')
-                if( postition === 'top' ){
-                    // var sticky = $('.header-sticky');
-                    // if( sticky.length > 0 ){
-                    //     sticky.css({ top: scrollBar.height() })
-                    // }else{
-                    //     sticky.css({ top: 0 })
-                    // }
+
+    function showCategoryItems(parent, value){
+        var controlGroup = parent.find('*[data-showon]');
+        controlGroup.each( function() {
+            var data = $(this).attr('data-showon')
+            data = typeof data !== 'undefined' ? JSON.parse( data ) : []
+            if( data.length > 0 ){
+                if(typeof data[0].values !== 'undefined' && data[0].values.includes( value )){
+                    $(this).slideDown();
+                }else{
+                    $(this).hide();
                 }
-                scrollBar.css({width: `${scrollPercent}%` })
             }
-             
-          })    
+        })
+    }
+
+    $(window).on('scroll', function(){
+        var scrollBar = $(".sp-reading-progress-bar");
+        if( scrollBar.length > 0 ){
+            var s = $(window).scrollTop(),
+                d = $(document).height(),
+                c = $(window).height();
+            var scrollPercent = (s / (d - c)) * 100;
+            const postition = scrollBar.data('position')
+            if( postition === 'top' ){
+                // var sticky = $('.header-sticky');
+                // if( sticky.length > 0 ){
+                //     sticky.css({ top: scrollBar.height() })
+                // }else{
+                //     sticky.css({ top: 0 })
+                // }
+            }
+            scrollBar.css({width: `${scrollPercent}%` })
+        }
+
+    })
 
 });
 const ellipsisText = (e, etc) => {
-  const wordArray = e.innerHTML.split(" ");
-  while (e.scrollHeight > e.offsetHeight) {
-    wordArray.pop();
-    e.innerHTML = wordArray.join(" ") + (etc || "...");
-  }
+    const wordArray = e.innerHTML.split(" ");
+    while (e.scrollHeight > e.offsetHeight) {
+        wordArray.pop();
+        e.innerHTML = wordArray.join(" ") + (etc || "...");
+    }
 };
 [].forEach.call(document.querySelectorAll(".article-header h2, .trim-title .sppb-article-info-wrap > h3 > a, .trim-title-scroller .sppb-articles-carousel-content > a"), function(elem) {
-  ellipsisText(elem);
+    ellipsisText(elem);
 });

@@ -35,7 +35,8 @@ elseif ($cache->startDataCache())
 	$cache->endDataCache($vacancies);
 }
 ?>
-
+    <div id="smartcaptcha-container"></div>
+    <script src="https://smartcaptcha.cloud.yandex.ru/captcha.js?render=onload&onload=onloadFunction" defer></script>
     <div id="sp-page-builder" class="sp-page-builder  page-13">
 
 
@@ -89,7 +90,7 @@ elseif ($cache->startDataCache())
 
                                                                 <div class="modal-body message-container">
 
-                                                                    <div id="smartcaptcha-container"></div>
+
                                                                     <div class="inputcont name">
                                                                         <input type="text" placeholder="Имя *" value=""
                                                                                class="inputbox required form-control"
