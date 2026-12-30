@@ -102,27 +102,27 @@ elseif ($cache->startDataCache())
 
                                                                     <div class="inputcont surname">
                                                                         <input type="text" placeholder="Фамилия"
-                                                                               value="" class="inputbox form-control"
-                                                                               data-error="" id="WJCForm131_surname"
+                                                                               value="" class="inputbox required form-control"
+                                                                               data-error="Укажите вашу фамилию" id="WJCForm131_surname"
                                                                                name="FAM">
                                                                     </div>
                                                                     <div class="inputcont dateofbirth">
                                                                         <label for="date">Дата рождения: </label>
-                                                                        <input type="date" id="WJCForm131_dateofbirth"
+                                                                        <input required type="date" id="WJCForm131_dateofbirth"
                                                                                name="BIRTH"
                                                                                placeholder="dd-mm-yyyy" value=""
                                                                                min="1937-01-01" max="2020-12-31">
                                                                     </div>
 
                                                                     <div class="inputcont town">
-                                                                        <input type="text" placeholder="Город" value=""
+                                                                        <input required type="text" placeholder="Город" value=""
                                                                                class="inputbox form-control"
                                                                                data-error="" id="WJCForm131_town"
                                                                                name="CITY">
                                                                     </div>
 
                                                                     <div class="select">
-                                                                        <select name="VACANCY_ID" id="WJCForm131_vacancy"
+                                                                        <select required name="VACANCY_ID" id="WJCForm131_vacancy"
                                                                                 onchange="document.getElementById('WJCForm131_vacanc').value = this.options[this.selectedIndex].text;">
                                                                             <option value="">Должность</option>
                                                                             <?foreach ($vacancies as $vacancyId => $vacancyName):?>
